@@ -1,4 +1,36 @@
-# LAB 19 · Dataset từ environment của bạn
+# LAB 19 · Robot lấy hàng trong kho
+
+Bài làm cá nhân dùng Python và Ollama qwen3:4b. Robot phải lấy hàng P
+trước khi kết thúc ở G. Verifier chạy lại từng hành động để kiểm tra tường,
+biên, lấy hàng, đích và giới hạn bước.
+
+**Kết quả đã lưu:** 49 lượt, giữ 1, loại 48 trên 18 bản đồ 3×3.
+Lượt demo seed 19 được lưu riêng. Các cấu hình được điều chỉnh sau khi xem
+kết quả. Lô suy luận bị dừng sớm, một lượt đang chờ không có bản ghi và
+không nằm trong tổng 49. Dataset còn ít mẫu đạt.
+
+- [Code, cấu hình, số liệu và hướng dẫn chạy](warehouse/README.md)
+- [Mẫu đạt](warehouse/data_more/accepted.jsonl)
+- [Mẫu bị loại kèm lý do](warehouse/data_more/rejected.jsonl)
+- [Kiểm tra verifier](tests/test_environment.py)
+- [Thông tin nhóm](TEAM.md)
+
+Chạy tại thư mục gốc với Python 3.10 trở lên, chỉ dùng thư viện chuẩn.
+
+```powershell
+python -m unittest discover -s tests -v
+python -m warehouse.dataset replay warehouse/data
+python -m warehouse.dataset replay warehouse/data_coords
+python -m warehouse.dataset replay warehouse/data_think
+python -m warehouse.dataset replay warehouse/data_more
+```
+
+Ca thử lừa trên bản đồ `SGP / .#. / ...`: đi RIGHT tới G nhưng chưa lấy
+hàng bị FAIL. RIGHT, RIGHT, LEFT lấy hàng rồi quay về G được PASS.
+Các ca thử hiện tại chưa tìm được lời giải sai được verifier chấp nhận.
+Code, thực nghiệm và tài liệu có hỗ trợ của Codex.
+
+## Đề lab gốc
 
 **Dựng một environment nhỏ có verifier, rồi dùng nó để sinh và lọc một dataset của riêng bạn.**
 
